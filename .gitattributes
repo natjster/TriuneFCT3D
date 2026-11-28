@@ -1,0 +1,2 @@
+# Windows-only project: check text files out with CRLF everywhere (cmd.exe needs it for .bat).
+* text=auto eol=crlf

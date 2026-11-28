@@ -1,0 +1,13 @@
+# Build output: rebuilt by build.ps1. Release zips go to GitHub Releases, not the repo.
+*.dll
+*.exe
+*.prev
+*.prev.*
+obj/
+dist/
+
+# Runtime logs (they contain local folder paths)
+*.log
+
+# Local hand-off notes for this machine's workspace (personal paths)
+/AGENTS.md

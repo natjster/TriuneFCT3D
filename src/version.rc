@@ -1,0 +1,43 @@
+// Windows version resource (Explorer > Properties > Details) for both binaries.
+// build.ps1 compiles it twice: once plain for the DLL, once with -DFCT_RC_LOADER.
+#include <winver.h>
+#include "version.h"
+
+#ifdef FCT_RC_LOADER
+#define FCT_RC_DESC "TriuneFCT3D loader: loads TriuneFCT3D.dll into Project Triune's eqgame.exe"
+#define FCT_RC_NAME "TriuneFCT3DLoader.exe"
+#define FCT_RC_TYPE VFT_APP
+#else
+#define FCT_RC_DESC "TriuneFCT3D: 3D floating combat text for the Project Triune RoF2 client"
+#define FCT_RC_NAME "TriuneFCT3D.dll"
+#define FCT_RC_TYPE VFT_DLL
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     TRIUNEFCT3D_VERSION_MAJOR,TRIUNEFCT3D_VERSION_MINOR,TRIUNEFCT3D_VERSION_PATCH,0
+PRODUCTVERSION  TRIUNEFCT3D_VERSION_MAJOR,TRIUNEFCT3D_VERSION_MINOR,TRIUNEFCT3D_VERSION_PATCH,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        FCT_RC_TYPE
+FILESUBTYPE     0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription",  FCT_RC_DESC
+            VALUE "FileVersion",      TRIUNEFCT3D_VERSION
+            VALUE "InternalName",     FCT_RC_NAME
+            VALUE "OriginalFilename", FCT_RC_NAME
+            VALUE "ProductName",      "TriuneFCT3D"
+            VALUE "ProductVersion",   TRIUNEFCT3D_VERSION
+            VALUE "LegalCopyright",   "Copyright (c) 2026 The TriuneFCT3D authors. MIT License."
+            VALUE "Comments",         "Fan-made add-on for the Project Triune EQEmu server."
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
